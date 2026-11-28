@@ -1,13 +1,13 @@
-# ==========================================
+
 # Section 1: Project Header
 # PUSL2076 Group Assessment
-# Member 3 - Machine Learning Model Development
-# ==========================================
+# Member 3 P M Isindu Yukthila Bandara- Machine Learning Model Development
 
-# ==========================================
+
+
 # Section 2: Load Packages
-# ==========================================
 library(caret)
+library(recipes)
 library(dplyr)
 library(ggplot2)
 library(rpart)
@@ -22,9 +22,9 @@ stopifnot(file.exists("Dataset/Testing_Data.rds"))
 dir.create("Models", showWarnings = FALSE)
 dir.create("Outputs", showWarnings = FALSE)
 
-# ==========================================
+
 # Section 3: Import Training and Testing Data
-# ==========================================
+
 training_data <- readRDS("Dataset/Training_Data.rds")
 testing_data  <- readRDS("Dataset/Testing_Data.rds")
 
@@ -34,9 +34,9 @@ cat("Testing dimensions:", dim(testing_data), "\n")
 str(training_data)
 summary(training_data)
 
-# ==========================================
+
 # Section 4: Prepare Target Variable
-# ==========================================
+
 # Set "Yes" as the positive class (first level) for caret ROC calculation
 training_data$Churn <- factor(training_data$Churn, levels = c("Yes", "No"))
 testing_data$Churn  <- factor(testing_data$Churn, levels = c("Yes", "No"))
@@ -46,9 +46,7 @@ stopifnot(!any(is.na(testing_data$Churn)))
 
 print(levels(training_data$Churn))
 
-# ==========================================
 # Section 5: Check Predictor Compatibility
-# ==========================================
 predictor_names <- setdiff(names(training_data), "Churn")
 
 for (column in predictor_names) {
@@ -66,9 +64,8 @@ print(colSums(is.na(training_data)))
 cat("\nMissing values in testing_data:\n")
 print(colSums(is.na(testing_data)))
 
-# ==========================================
 # Section 6: Configure Cross-Validation
-# ==========================================
+
 set.seed(42)
 
 control <- trainControl(
@@ -80,26 +77,46 @@ control <- trainControl(
   savePredictions = "final"
 )
 
-# ==========================================
+
 # Section 7: Model 1 - Logistic Regression
-# ==========================================
+
+# Training-only recipe inside caret::train() to dummy-encode, standardize,
+# and remove exact linear combinations without data leakage.
+# Standardizing before step_lincomb ensures affine dependencies involving
+# the intercept are also detected and removed.
+logistic_recipe <- recipe(Churn ~ ., data = training_data) %>%
+  step_dummy(all_nominal_predictors()) %>%
+  step_zv(all_predictors()) %>%
+  step_normalize(all_numeric_predictors()) %>%
+  step_lincomb(all_numeric_predictors())
+
 set.seed(42)
 
 logistic_model <- train(
-  Churn ~ .,
+  logistic_recipe,
   data = training_data,
   method = "glm",
   family = binomial(),
   metric = "ROC",
-  trControl = control,
-  preProcess = c("center", "scale")
+  trControl = control
 )
 
 print(logistic_model)
 
-# ==========================================
+# Verify no NA coefficients remain in the fitted Logistic Regression model
+logistic_coefs <- coef(logistic_model$finalModel)
+na_coef_count  <- sum(is.na(logistic_coefs))
+
+cat("\nLogistic Regression total coefficients:", length(logistic_coefs), "\n")
+cat("Logistic Regression NA coefficient count:", na_coef_count, "\n")
+stopifnot(na_coef_count == 0)
+
+cat("\nRedundant predictors removed by step_lincomb (training-only):\n")
+print(tidy(logistic_model$recipe, number = 4))
+
+
 # Section 8: Model 2 - Decision Tree
-# ==========================================
+
 set.seed(42)
 
 decision_tree_model <- train(
@@ -133,9 +150,9 @@ rpart.plot(
 )
 dev.off()
 
-# ==========================================
+
 # Section 9: Model 3 - Random Forest
-# ==========================================
+
 set.seed(42)
 
 random_forest_model <- train(
@@ -151,9 +168,9 @@ random_forest_model <- train(
 
 print(random_forest_model)
 
-# ==========================================
+
 # Section 10: Model Tuning Summaries
-# ==========================================
+
 cat("\n--- Cross-Validation Results (Training Set Only) ---\n")
 print(logistic_model$results)
 print(decision_tree_model$results)
@@ -164,9 +181,9 @@ print(logistic_model$bestTune)
 print(decision_tree_model$bestTune)
 print(random_forest_model$bestTune)
 
-# ==========================================
+
 # Section 11: Feature Importance
-# ==========================================
+
 importance_values <- varImp(random_forest_model, scale = TRUE)
 print(importance_values)
 
@@ -177,21 +194,22 @@ imp_plot <- plot(
 )
 print(imp_plot)
 
-# Save Feature Importance visual (print() is required for lattice plots)
+# Save Feature Importance visual
 png("Outputs/Random_Forest_Feature_Importance.png", width = 1200, height = 900)
 print(imp_plot)
 dev.off()
 
-# ==========================================
+
 # Section 12: Save Trained Models
-# ==========================================
+
 saveRDS(logistic_model, "Models/Logistic_Regression.rds")
 saveRDS(decision_tree_model, "Models/Decision_Tree.rds")
 saveRDS(random_forest_model, "Models/Random_Forest.rds")
 
-# ==========================================
+
 # Section 13: Generate Testing Predictions
-# ==========================================
+
+# predict() automatically applies the training fitted recipe to testing_data
 logistic_predictions   <- predict(logistic_model, newdata = testing_data)
 logistic_probabilities <- predict(logistic_model, newdata = testing_data, type = "prob")
 
@@ -201,9 +219,8 @@ tree_probabilities <- predict(decision_tree_model, newdata = testing_data, type 
 rf_predictions   <- predict(random_forest_model, newdata = testing_data)
 rf_probabilities <- predict(random_forest_model, newdata = testing_data, type = "prob")
 
-# ==========================================
 # Section 14: Export Prediction Results
-# ==========================================
+
 prediction_results <- data.frame(
   Actual_Churn                    = testing_data$Churn,
   Logistic_Prediction             = logistic_predictions,
