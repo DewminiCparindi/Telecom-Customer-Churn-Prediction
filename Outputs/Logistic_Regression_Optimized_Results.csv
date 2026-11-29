@@ -1,0 +1,2 @@
+"Model","Threshold","Accuracy","Precision","Recall","F1_Score","Specificity","Balanced_Accuracy","AUC"
+"Logistic Regression",0.35,0.785358919687278,0.576673866090713,0.715817694369973,0.638755980861244,0.810444874274661,0.763131284322317,0.844118989219098

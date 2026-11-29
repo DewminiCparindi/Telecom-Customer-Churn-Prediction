@@ -1,144 +1,111 @@
-# Member 4 – Logistic Regression Model Evaluation Report
+# Member 4 – Logistic Regression Evaluation
 
-## 1. Introduction
+## PUSL2076 Group Assessment
+**Project:** Telecom Customer Churn Prediction
 
-This report presents the evaluation of the Logistic Regression model developed for the Telecom Customer Churn Prediction project. The objective is to assess the model's ability to predict whether a customer will leave the telecom service.
+### 1. Objective
 
-The model was evaluated using a testing dataset containing 1,407 customer records.
+The objective of this component is to evaluate the Logistic Regression model developed by Member 3, investigate significant predictors of customer churn, optimize the classification threshold, and assess model reliability.
 
-## 2. Model Evaluation
+### 2. Evaluation Methodology
 
-The Logistic Regression model was evaluated using the following performance metrics:
+The previously trained Logistic Regression model was imported from the saved RDS file without retraining.
 
-- Accuracy
-- Precision
-- Recall (Sensitivity)
-- Specificity
-- F1-score
-- Area Under the ROC Curve (AUC)
+The model was developed using repeated 5-fold cross-validation with two repetitions. The independent testing dataset contained 1,407 observations.
 
-### 2.1 Model Performance Results
+The evaluation metrics included accuracy, precision, recall, specificity, F1 score, balanced accuracy and the Area Under the ROC Curve (AUC).
 
-| Evaluation Metric | Result |
-|---|---:|
-| Accuracy | 80.60% |
-| Precision | 66.78% |
-| Recall (Sensitivity) | 53.35% |
-| Specificity | 90.43% |
-| F1-score | 59.31% |
-| Balanced Accuracy | 71.89% |
-| ROC-AUC | 0.8441 |
+### 3. Classification Threshold Optimization
 
-The model achieved an accuracy of 80.60%, indicating that approximately 81% of test observations were classified correctly.
+Seventeen classification thresholds ranging from 0.10 to 0.90, with increments of 0.05, were evaluated using saved out-of-fold training predictions.
 
-The ROC-AUC value of 0.8441 indicates good discrimination between customers who churn and customers who do not churn.
+The threshold that maximized the cross-validation F1 score was selected. This approach avoided using the testing dataset for threshold selection.
 
-However, the recall of 53.35% shows that the model misses a considerable proportion of customers who actually churn.
+The selected classification threshold was **0.35**.
 
-## 3. Confusion Matrix
+### 4. Model Performance
 
-The confusion matrix obtained from the testing dataset is shown below.
-
-| Predicted / Actual | Churn: Yes | Churn: No |
+| Metric | Default Threshold (0.50) | Optimized Threshold (0.35) |
 |---|---:|---:|
-| Predicted: Yes | 199 | 99 |
-| Predicted: No | 174 | 935 |
+| Accuracy | 80.60% | 78.54% |
+| Precision | 66.78% | 57.67% |
+| Recall | 53.35% | 71.58% |
+| Specificity | 90.43% | 81.04% |
+| F1 Score | 59.31% | 63.88% |
+| Balanced Accuracy | 71.89% | 76.31% |
+| AUC | 0.844119 | 0.844119 |
 
-The model correctly identified 199 customers who churned and 935 customers who did not churn.
+The optimized threshold improved recall by approximately 18.23 percentage points and F1 score by 4.57 percentage points.
 
-However, 174 customers who actually churned were incorrectly predicted as non-churners.
+Although accuracy, precision and specificity decreased, the optimized threshold identified a greater proportion of customers at risk of churn. This may support customer retention strategies where missing potential churners is costly.
 
-## 4. ROC Curve Analysis
+### 5. ROC Curve Analysis
 
-The Receiver Operating Characteristic (ROC) curve was generated to evaluate the model's classification performance across different decision thresholds.
+The Logistic Regression model achieved an AUC of 0.844119, indicating good discrimination between churn and non-churn customers.
 
-The model achieved an AUC of 0.8441, suggesting good predictive discrimination.
+The ROC curve was generated using the false positive rate and true positive rate, with a diagonal reference line and the calculated AUC.
 
-![Logistic Regression ROC Curve](../Outputs/Logistic_Regression_ROC.png)
+The AUC remained unchanged because threshold optimization changes the classification decision rather than the underlying predicted probabilities.
 
-## 5. Significant Predictors
+### 6. Significant Predictor Analysis
 
-Statistical significance was examined using the Logistic Regression model coefficients and their associated p-values.
+Regression coefficients, standard errors, Z-statistics, P-values, odds ratios and 95% Wald confidence intervals were extracted.
 
-Predictors with p-values below 0.05 were considered statistically significant.
+Predictors with P-values below 0.05 were identified as statistically significant, excluding the intercept.
 
-The analysis identified several significant predictors, including:
+Predictors associated with lower churn odds included:
 
-- Tenure
-- Total Charges
-- Senior Citizen status
-- Online Security
-- Online Backup
-- Tech Support
-- Contract Type
-- Paperless Billing
-- Payment Method
+- Two-year contracts
+- Customer tenure
+- One-year contracts
+- Technical support
+- Online security
+- Online backup
 
-These results suggest that customer tenure, service subscriptions, contract arrangements, and billing characteristics are associated with customer churn.
+Predictors associated with higher churn odds included:
 
-The detailed results are available in:
+- Paperless billing
+- Electronic check payment
+- Senior citizen status
+- Total charges
+- The engineered tenure group indicator for 49 or more months
 
-`Outputs/Logistic_Regression_Significant_Predictors.csv`
+These associations are conditional on the other predictors included in the model.
 
-## 6. Classification Threshold Analysis
+### 7. Model Validation
 
-Different probability thresholds were evaluated to examine the trade-off between precision, recall, and overall accuracy.
+Validation checks were implemented to verify:
 
-| Threshold | Accuracy | Precision | Recall | F1-score | Specificity |
-|---|---:|---:|---:|---:|---:|
-| 0.5 | 80.60% | 66.78% | 53.35% | 59.31% | 90.43% |
-| 0.4 | 79.10% | 59.75% | 64.88% | 62.21% | 84.24% |
-| 0.3 | 76.19% | 53.61% | 75.60% | 62.74% | 76.40% |
+- Model convergence
+- Finite regression coefficients
+- Correct testing prediction count
+- Absence of missing predictions
+- Valid probability ranges
+- Probability totals
+- Valid optimized classification threshold
+- Successful generation of output files
 
-Reducing the classification threshold increased recall but reduced accuracy and specificity.
+### 8. Generated Outputs
 
-For customer retention applications, a lower threshold may be useful when identifying more potential churners is more important than minimizing false-positive predictions.
+- Logistic_Regression_Results.csv
+- Logistic_Regression_ROC.png
+- Logistic_Regression_All_Coefficients.csv
+- Logistic_Regression_Significant_Predictors.csv
+- Logistic_Regression_Threshold_Results.csv
+- Logistic_Regression_Optimized_Results.csv
 
-The threshold of 0.3 achieved the highest recall among the three tested thresholds.
+### 9. Limitations
 
-## 7. Model Diagnostics
+The model uses transformed and scaled predictors. Therefore, odds ratios must be interpreted according to the processed predictor units.
 
-The following diagnostic checks were performed:
+Statistical significance indicates association rather than causation. The significance results should be treated as exploratory.
 
-| Diagnostic | Result |
-|---|---|
-| Model convergence | TRUE |
-| Model rank | 28 |
-| Missing coefficients | 0 |
+The optimized threshold increases churn detection but also increases false positive classifications. Its suitability depends on the business costs of missed churners and unnecessary retention interventions.
 
-The model converged successfully, and no missing coefficients were detected.
+### 10. Conclusion
 
-## 8. Business Implications
+The Logistic Regression model demonstrated good predictive discrimination with an AUC of 0.844119.
 
-The Logistic Regression model can support telecom customer retention strategies by identifying customers who may be at risk of leaving.
+Cross-validation-based threshold optimization improved recall, F1 score and balanced accuracy. The selected threshold of 0.35 provides an alternative to the default threshold when identifying potential churners is a higher priority than minimizing false positives.
 
-The findings suggest that the company could:
-
-- Prioritize retention campaigns for customers predicted to churn.
-- Examine customer tenure and contract arrangements when developing retention strategies.
-- Investigate whether service support and billing experiences contribute to churn risk.
-- Consider a lower classification threshold when the business objective is to identify a larger proportion of potential churners.
-
-These recommendations should be evaluated alongside the costs of retention campaigns and false-positive predictions.
-
-## 9. Conclusion
-
-The Logistic Regression model achieved an accuracy of 80.60% and an ROC-AUC of 0.8441 on the testing dataset.
-
-Although the model demonstrated good overall classification performance, its recall at the default threshold was relatively low.
-
-Threshold analysis showed that recall could be improved by reducing the classification threshold.
-
-Overall, Logistic Regression provides a useful baseline for telecom customer churn prediction and offers interpretable insights into factors associated with churn.
-
-## 10. Output Files
-
-The following files were generated during the evaluation:
-
-1. `R_Scripts/04_Logistic_Regression_Evaluation.R`
-2. `Outputs/Logistic_Regression_ROC.png`
-3. `Outputs/Logistic_Regression_Results.csv`
-4. `Outputs/Logistic_Regression_Significant_Predictors.csv`
-5. `Outputs/Logistic_Regression_Threshold_Results.csv`
-
-**Member 4 – Logistic Regression Evaluation Completed.**
+The evaluation provides useful statistical and predictive insights for the final model comparison and customer retention recommendations.
