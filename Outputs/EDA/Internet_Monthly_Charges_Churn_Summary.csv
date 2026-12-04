@@ -1,0 +1,10 @@
+Category_1,Category_2,Total_Customers,Churned_Customers,Retained_Customers,Churn_Rate,Retention_Rate,Small_Group
+Under 20,No,613,55,558,8.97,91.03,FALSE
+20 to <40,DSL,311,100,211,32.15,67.85,FALSE
+20 to <40,No,913,58,855,6.35,93.65,FALSE
+40 to <60,DSL,1070,276,794,25.79,74.21,FALSE
+60 to <80,DSL,762,74,688,9.71,90.29,FALSE
+60 to <80,Fiber optic,697,396,301,56.81,43.19,FALSE
+80 to <100,DSL,278,9,269,3.24,96.76,FALSE
+80 to <100,Fiber optic,1491,644,847,43.19,56.81,FALSE
+100 and above,Fiber optic,908,257,651,28.3,71.7,FALSE

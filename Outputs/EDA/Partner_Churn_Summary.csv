@@ -1,0 +1,3 @@
+Category,Total_Customers,Churned_Customers,Retained_Customers,Churn_Rate,Retention_Rate
+No,3641,1200,2441,32.96,67.04
+Yes,3402,669,2733,19.66,80.34

@@ -1,0 +1,7 @@
+Service,Service_Label,Total_Customers_No,Total_Customers_Yes,Churned_Customers_No,Churned_Customers_Yes,Churn_Rate_No,Churn_Rate_Yes,Churn_Rate_Difference
+OnlineSecurity,Online Security,3498,2019,1461,295,41.77,14.61,27.16
+TechSupport,Technical Support,3473,2044,1446,310,41.64,15.17,26.47
+OnlineBackup,Online Backup,3088,2429,1233,523,39.93,21.53,18.4
+DeviceProtection,Device Protection,3095,2422,1211,545,39.13,22.5,16.63
+StreamingMovies,Streaming Movies,2785,2732,938,818,33.68,29.94,3.74
+StreamingTV,Streaming TV,2810,2707,942,814,33.52,30.07,3.45

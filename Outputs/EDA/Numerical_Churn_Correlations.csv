@@ -1,0 +1,4 @@
+Variable,Pearson_Correlation,Spearman_Correlation,Direction,Absolute_Pearson
+tenure,-0.3522,-0.3671,Negative,0.3522
+TotalCharges,-0.1983,-0.23,Negative,0.1983
+MonthlyCharges,0.1934,0.1847,Positive,0.1934

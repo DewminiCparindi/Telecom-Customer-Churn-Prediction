@@ -1,0 +1,4 @@
+Category,Total_Customers,Churned_Customers,Retained_Customers,Churn_Rate,Retention_Rate
+Fiber optic,3096,1297,1799,41.89,58.11
+DSL,2421,459,1962,18.96,81.04
+No,1526,113,1413,7.4,92.6

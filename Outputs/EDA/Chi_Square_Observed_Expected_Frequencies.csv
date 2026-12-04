@@ -1,0 +1,125 @@
+Variable,Category,Churn,Observed,Expected,Pearson_Residual,Chi_Square_Contribution
+gender,Female,No,2549,2562.3899,-0.2645,0.07
+gender,Male,No,2625,2611.6101,0.262,0.0687
+gender,Female,Yes,939,925.6101,0.4401,0.1937
+gender,Male,Yes,930,943.3899,-0.4359,0.19
+SeniorCitizen,Non-senior citizen,No,4508,4335.0524,2.6267,6.8998
+SeniorCitizen,Senior citizen,No,666,838.9476,-5.971,35.6529
+SeniorCitizen,Non-senior citizen,Yes,1393,1565.9476,-4.3704,19.1008
+SeniorCitizen,Senior citizen,Yes,476,303.0524,9.9347,98.6987
+Partner,No,No,2441,2674.7883,-4.5204,20.4341
+Partner,Yes,No,2733,2499.2117,4.6765,21.8697
+Partner,No,Yes,1200,966.2117,7.5212,56.5683
+Partner,Yes,Yes,669,902.7883,-7.7809,60.5424
+Dependents,No,No,3390,3623.9304,-3.8859,15.1006
+Dependents,Yes,No,1784,1550.0696,5.9417,35.3039
+Dependents,No,Yes,1543,1309.0696,6.4655,41.8033
+Dependents,Yes,Yes,326,559.9304,-9.886,97.7326
+PhoneService,No,No,512,501.0177,0.4906,0.2407
+PhoneService,Yes,No,4662,4672.9823,-0.1607,0.0258
+PhoneService,No,Yes,170,180.9823,-0.8163,0.6664
+PhoneService,Yes,Yes,1699,1688.0177,0.2673,0.0715
+MultipleLines,No,No,2541,2490.3961,1.014,1.0283
+MultipleLines,No phone service,No,512,501.0177,0.4906,0.2407
+MultipleLines,Yes,No,2121,2182.5861,-1.3182,1.7378
+MultipleLines,No,Yes,849,899.6039,-1.6872,2.8465
+MultipleLines,No phone service,Yes,170,180.9823,-0.8163,0.6664
+MultipleLines,Yes,Yes,850,788.4139,2.1933,4.8107
+InternetService,DSL,No,1962,1778.5395,4.3502,18.9244
+InternetService,Fiber optic,No,1799,2274.4149,-9.9687,99.3747
+InternetService,No,No,1413,1121.0456,8.7197,76.0338
+InternetService,DSL,Yes,459,642.4605,-7.238,52.3888
+InternetService,Fiber optic,Yes,1297,821.5851,16.5862,275.1015
+InternetService,No,Yes,113,404.9544,-14.5081,210.4864
+OnlineSecurity,No,No,2037,2569.7362,-10.5092,110.4424
+OnlineSecurity,No internet service,No,1413,1121.0456,8.7197,76.0338
+OnlineSecurity,Yes,No,1724,1483.2182,6.252,39.0879
+OnlineSecurity,No,Yes,1461,928.2638,17.4854,305.7405
+OnlineSecurity,No internet service,Yes,113,404.9544,-14.5081,210.4864
+OnlineSecurity,Yes,Yes,295,535.7818,-10.4023,108.208
+OnlineBackup,No,No,1855,2268.5378,-8.6824,75.3849
+OnlineBackup,No internet service,No,1413,1121.0456,8.7197,76.0338
+OnlineBackup,Yes,No,1906,1784.4166,2.8782,8.2842
+OnlineBackup,No,Yes,1233,819.4622,14.4461,208.69
+OnlineBackup,No internet service,Yes,113,404.9544,-14.5081,210.4864
+OnlineBackup,Yes,Yes,523,644.5834,-4.7889,22.9335
+DeviceProtection,No,No,1884,2273.6802,-8.1723,66.7863
+DeviceProtection,No internet service,No,1413,1121.0456,8.7197,76.0338
+DeviceProtection,Yes,No,1877,1779.2742,2.3168,5.3675
+DeviceProtection,No,Yes,1211,821.3198,13.5973,184.8862
+DeviceProtection,No internet service,Yes,113,404.9544,-14.5081,210.4864
+DeviceProtection,Yes,Yes,545,642.7258,-3.8548,14.8591
+TechSupport,No,No,2027,2551.3704,-10.3813,107.7712
+TechSupport,No internet service,No,1413,1121.0456,8.7197,76.0338
+TechSupport,Yes,No,1734,1501.584,5.9978,35.9735
+TechSupport,No,Yes,1446,921.6296,17.2727,298.3459
+TechSupport,No internet service,Yes,113,404.9544,-14.5081,210.4864
+TechSupport,Yes,Yes,310,542.416,-9.9793,99.5863
+StreamingTV,No,No,1868,2064.3107,-4.3207,18.6686
+StreamingTV,No internet service,No,1413,1121.0456,8.7197,76.0338
+StreamingTV,Yes,No,1893,1988.6438,-2.1448,4.6
+StreamingTV,No,Yes,942,745.6893,7.1889,51.6809
+StreamingTV,No internet service,Yes,113,404.9544,-14.5081,210.4864
+StreamingTV,Yes,Yes,814,718.3562,3.5685,12.7343
+StreamingMovies,No,No,1847,2045.9449,-4.3983,19.3451
+StreamingMovies,No internet service,No,1413,1121.0456,8.7197,76.0338
+StreamingMovies,Yes,No,1914,2007.0095,-2.0761,4.3103
+StreamingMovies,No,Yes,938,739.0551,7.318,53.5536
+StreamingMovies,No internet service,Yes,113,404.9544,-14.5081,210.4864
+StreamingMovies,Yes,Yes,818,724.9905,3.4543,11.9323
+Contract,Month-to-month,No,2220,2846.6918,-11.7458,137.9646
+Contract,One year,No,1307,1082.1102,6.8365,46.7378
+Contract,Two year,No,1647,1245.1981,11.3866,129.6539
+Contract,Month-to-month,Yes,1655,1028.3082,19.543,381.9308
+Contract,One year,Yes,166,390.8898,-11.3748,129.3854
+Contract,Two year,Yes,48,449.8019,-18.9453,358.9242
+PaperlessBilling,No,No,2403,2109.8577,6.3819,40.729
+PaperlessBilling,Yes,No,2771,3064.1423,-5.2957,28.0445
+PaperlessBilling,No,Yes,469,762.1423,-10.6184,112.7511
+PaperlessBilling,Yes,Yes,1400,1106.8577,8.8111,77.6363
+PaymentMethod,Bank transfer (automatic),No,1286,1134.2689,4.5052,20.2971
+PaymentMethod,Credit card (automatic),No,1290,1118.1071,5.1406,26.4261
+PaymentMethod,Electronic check,No,1294,1737.4003,-10.6377,113.1598
+PaymentMethod,Mailed check,No,1304,1184.2238,3.4806,12.1146
+PaymentMethod,Bank transfer (automatic),Yes,258,409.7311,-7.4959,56.1889
+PaymentMethod,Credit card (automatic),Yes,232,403.8929,-8.5531,73.156
+PaymentMethod,Electronic check,Yes,1071,627.5997,17.6992,313.263
+PaymentMethod,Mailed check,Yes,308,427.7762,-5.7911,33.537
+TenureGroup,0-12 Months,No,1149,1605.9015,-11.4015,129.9949
+TenureGroup,13-24 Months,No,730,752.2613,-0.8116,0.6588
+TenureGroup,25-48 Months,No,1269,1171.0004,2.8638,8.2015
+TenureGroup,49+ Months,No,2026,1644.8369,9.3983,88.3281
+TenureGroup,0-12 Months,Yes,1037,580.0985,18.9702,359.8681
+TenureGroup,13-24 Months,Yes,294,271.7387,1.3504,1.8237
+TenureGroup,25-48 Months,Yes,325,422.9996,-4.7649,22.7043
+TenureGroup,49+ Months,Yes,213,594.1631,-15.6372,244.521
+TotalServices,1,No,1126,928.5725,6.4789,41.9759
+TotalServices,2,No,593,631.0473,-1.5146,2.294
+TotalServices,3,No,466,621.4971,-6.2374,38.905
+TotalServices,4,No,613,708.9181,-3.6025,12.9779
+TotalServices,5,No,633,677.329,-1.7033,2.9012
+TotalServices,6,No,676,667.0442,0.3468,0.1202
+TotalServices,7,No,524,496.61,1.2291,1.5107
+TotalServices,8,No,346,290.1789,3.2769,10.7382
+TotalServices,9,No,197,152.8031,3.5754,12.7836
+TotalServices,1,Yes,138,335.4275,-10.7797,116.2028
+TotalServices,2,Yes,266,227.9527,2.52,6.3504
+TotalServices,3,Yes,380,224.5029,10.3779,107.7017
+TotalServices,4,Yes,352,256.0819,5.9939,35.9271
+TotalServices,5,Yes,289,244.671,2.834,8.0314
+TotalServices,6,Yes,232,240.9558,-0.5769,0.3329
+TotalServices,7,Yes,152,179.39,-2.045,4.182
+TotalServices,8,Yes,49,104.8211,-5.4522,29.7268
+TotalServices,9,Yes,11,55.1969,-5.9489,35.3891
+AutomaticPayment,No,No,2598,2921.624,-5.9873,35.8474
+AutomaticPayment,Yes,No,2576,2252.376,6.819,46.4987
+AutomaticPayment,No,Yes,1379,1055.376,9.9618,99.2372
+AutomaticPayment,Yes,Yes,490,813.624,-11.3456,128.7235
+FamilyStatus,Dependents Only,No,284,265.2015,1.1543,1.3325
+FamilyStatus,No Partner or Dependents,No,2157,2409.5868,-5.1456,26.4776
+FamilyStatus,Partner and Dependents,No,1500,1284.8681,6.0017,36.0206
+FamilyStatus,Partner Only,No,1233,1214.3436,0.5354,0.2866
+FamilyStatus,Dependents Only,Yes,77,95.7985,-1.9206,3.6888
+FamilyStatus,No Partner or Dependents,Yes,1123,870.4132,8.5615,73.2986
+FamilyStatus,Partner and Dependents,Yes,249,464.1319,-9.9858,99.7168
+FamilyStatus,Partner Only,Yes,420,438.6564,-0.8908,0.7935

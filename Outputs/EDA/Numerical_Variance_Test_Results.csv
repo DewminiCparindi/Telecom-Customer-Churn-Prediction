@@ -1,0 +1,5 @@
+Variable,Variance_Test_F,Variance_Test_P_Value,Equal_Variance_Rejected
+tenure,417.1696,3.963539602777906e-90,Yes
+TotalCharges,166.3004,1.2652367991377453e-37,Yes
+MonthlyCharges,361.8445,1.0261244899399309e-78,Yes
+TotalServices,363.0697,5.721071664455281e-79,Yes

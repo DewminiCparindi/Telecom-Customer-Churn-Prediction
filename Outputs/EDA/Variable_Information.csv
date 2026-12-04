@@ -1,0 +1,22 @@
+Variable,Data_Type,Unique_Values,Missing_Values,Analytical_Role
+customerID,character,7043,0,Customer Identifier
+gender,character,2,0,Categorical Predictor
+SeniorCitizen,numeric,2,0,Categorical Predictor
+Partner,character,2,0,Categorical Predictor
+Dependents,character,2,0,Categorical Predictor
+tenure,numeric,73,0,Numerical Predictor
+PhoneService,character,2,0,Categorical Predictor
+MultipleLines,character,3,0,Categorical Predictor
+InternetService,character,3,0,Categorical Predictor
+OnlineSecurity,character,3,0,Categorical Predictor
+OnlineBackup,character,3,0,Categorical Predictor
+DeviceProtection,character,3,0,Categorical Predictor
+TechSupport,character,3,0,Categorical Predictor
+StreamingTV,character,3,0,Categorical Predictor
+StreamingMovies,character,3,0,Categorical Predictor
+Contract,character,3,0,Categorical Predictor
+PaperlessBilling,character,2,0,Categorical Predictor
+PaymentMethod,character,4,0,Categorical Predictor
+MonthlyCharges,numeric,1585,0,Numerical Predictor
+TotalCharges,numeric,6531,0,Numerical Predictor
+Churn,character,2,0,Target Variable

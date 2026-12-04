@@ -1,0 +1,5 @@
+Variable,Churn,Total_Customers,Mean,Median,SD,Minimum,Q1,Q3,Maximum,IQR
+MonthlyCharges,No,5174,61.27,64.43,31.09,18.25,25.1,88.4,118.75,63.3
+MonthlyCharges,Yes,1869,74.44,79.65,24.67,18.85,56.15,94.2,118.35,38.05
+TotalCharges,No,5174,2549.91,1679.53,2329.95,0,572.9,4262.85,8672.45,3689.95
+TotalCharges,Yes,1869,1531.8,703.55,1890.82,18.85,134.5,2331.3,8684.8,2196.8

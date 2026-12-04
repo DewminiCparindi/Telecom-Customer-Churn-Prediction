@@ -1,0 +1,9 @@
+Variable,Churn,Population_Group_Size,Tested_Sample_Size,Shapiro_W,P_Value,Normality_Rejected
+tenure,No,5174,5000,0.918,6.336178006301886e-46,Yes
+tenure,Yes,1869,1869,0.82,1.4660803658749337e-41,Yes
+MonthlyCharges,No,5174,5000,0.9129,6.581186540883151e-47,Yes
+MonthlyCharges,Yes,1869,1869,0.9284,5.363082884817511e-29,Yes
+TotalCharges,No,5174,5000,0.883,6.926146870954854e-52,Yes
+TotalCharges,Yes,1869,1869,0.7787,1.0746521580325276e-44,Yes
+TotalServices,No,5174,5000,0.9201,1.624634209915401e-45,Yes
+TotalServices,Yes,1869,1869,0.956,2.5534854620043565e-23,Yes

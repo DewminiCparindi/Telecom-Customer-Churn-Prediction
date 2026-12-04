@@ -1,0 +1,19 @@
+Service,Service_Label,Category,Total_Customers,Churned_Customers,Retained_Customers,Churn_Rate,Retention_Rate
+OnlineSecurity,Online Security,No,3498,1461,2037,41.77,58.23
+OnlineSecurity,Online Security,Yes,2019,295,1724,14.61,85.39
+OnlineSecurity,Online Security,No internet service,1526,113,1413,7.4,92.6
+OnlineBackup,Online Backup,No,3088,1233,1855,39.93,60.07
+OnlineBackup,Online Backup,Yes,2429,523,1906,21.53,78.47
+OnlineBackup,Online Backup,No internet service,1526,113,1413,7.4,92.6
+DeviceProtection,Device Protection,No,3095,1211,1884,39.13,60.87
+DeviceProtection,Device Protection,Yes,2422,545,1877,22.5,77.5
+DeviceProtection,Device Protection,No internet service,1526,113,1413,7.4,92.6
+TechSupport,Technical Support,No,3473,1446,2027,41.64,58.36
+TechSupport,Technical Support,Yes,2044,310,1734,15.17,84.83
+TechSupport,Technical Support,No internet service,1526,113,1413,7.4,92.6
+StreamingTV,Streaming TV,No,2810,942,1868,33.52,66.48
+StreamingTV,Streaming TV,Yes,2707,814,1893,30.07,69.93
+StreamingTV,Streaming TV,No internet service,1526,113,1413,7.4,92.6
+StreamingMovies,Streaming Movies,No,2785,938,1847,33.68,66.32
+StreamingMovies,Streaming Movies,Yes,2732,818,1914,29.94,70.06
+StreamingMovies,Streaming Movies,No internet service,1526,113,1413,7.4,92.6
