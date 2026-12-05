@@ -1,0 +1,5 @@
+"Cluster","Customers","Average_Tenure","Average_MonthlyCharges","Average_TotalCharges","Churned_Customers","Retained_Customers","Churn_Rate","Customer_Percentage","Segment","Retention_Priority"
+"1",1703,10.2149148561362,31.775660598943,302.152378156195,420,1283,24.6623605402231,24.1800369160869,"Short-tenure low-spending customers","Medium"
+"2",1157,53.5747623163354,34.8226015557476,1831.47826274849,58,1099,5.01296456352636,16.4276586681812,"Long-tenure low-spending customers","Low"
+"3",2274,15.4067722075638,80.7686455584873,1249.25626649077,1097,1177,48.2409850483729,32.287377537981,"Short-tenure high-spending customers","High"
+"4",1909,59.4934520691462,93.2661079099005,5543.09800942902,294,1615,15.4007333682556,27.104926877751,"Long-tenure high-spending customers","Low"
