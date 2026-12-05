@@ -1,0 +1,7 @@
+Variable,Sample_Size,Number_of_Categories,Chi_Square,Degrees_of_Freedom,P_Value,Minimum_Expected,Cells_Below_5,Percentage_Expected_At_Least_5,Expected_Frequency_Assumptions_Met,Test_Method,Cramers_V,Effect_Size,Adjusted_P_Value,Statistically_Significant
+OnlineSecurity,5517,2,435.0587,1,1.287899626496346e-96,642.6253,0,100,TRUE,Pearson Chi-square,0.2808,Small,7.727397758978076e-96,Yes
+TechSupport,5517,2,415.4706,1,2.362359492005085e-92,650.5826,0,100,TRUE,Pearson Chi-square,0.2744,Small,7.087078476015255e-92,Yes
+OnlineBackup,5517,2,212.0735,1,4.8473534617279275e-48,773.1238,0,100,TRUE,Pearson Chi-square,0.1961,Small,9.694706923455855e-48,Yes
+DeviceProtection,5517,2,173.0862,1,1.567241694433508e-39,770.8958,0,100,TRUE,Pearson Chi-square,0.1771,Small,2.350862541650262e-39,Yes
+StreamingMovies,5517,2,8.8857,1,0.0028741477382044486,869.5653,0,100,TRUE,Pearson Chi-square,0.0401,Negligible,0.003448977285845338,Yes
+StreamingTV,5517,2,7.5762,1,0.0059145611589360115,861.6081,0,100,TRUE,Pearson Chi-square,0.0371,Negligible,0.0059145611589360115,Yes

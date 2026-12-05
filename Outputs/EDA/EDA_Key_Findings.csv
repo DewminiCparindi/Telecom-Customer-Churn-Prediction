@@ -1,0 +1,16 @@
+Finding_ID,Analysis_Area,Key_Finding,Evidence_File
+F01,Overall churn,"1,869 of 7,043 customers churned (26.54%).",Churn_Summary.csv
+F02,Contract type,Month-to-month churn was 42.71% compared with 2.83% for two-year contracts.,Contract_Churn_Summary.csv
+F03,Customer tenure,Customers in their first 12 months had 47.44% churn.,Engineered_Features_Churn_Summary.csv
+F04,Internet service,Fiber optic customers had 41.89% observed churn.,Internet_Service_Churn_Summary.csv
+F05,Online security,"Among internet customers, churn was 41.77% without security and 14.61% with security.",Additional_Services_Churn_Comparison.csv
+F06,Technical support,"Among internet customers, churn was 41.64% without technical support and 15.17% with support.",Additional_Services_Churn_Comparison.csv
+F07,Payment method,Electronic check customers had 45.29% observed churn.,Payment_Method_Churn_Summary.csv
+F08,Automatic payment,Non-automatic payment churn was 34.67% compared with 15.98% for automatic payments.,Engineered_Features_Churn_Summary.csv
+F09,Monthly charges,Churned customers paid 13.18 more monthly on average.,Charges_Group_Differences.csv
+F10,Early-tenure monthly contracts,"Month-to-month customers with tenure of 12 months or less had 51.35% churn (n = 1,994).",Contract_Tenure_Churn_Summary.csv
+F11,Electronic check monthly contracts,"Month-to-month electronic check customers had 53.73% churn (n = 1,850).",Contract_Payment_Churn_Summary.csv
+F12,Fiber optic charge segment,Fiber optic customers paying 60 to below 80 had 56.81% churn (n = 697).,Internet_Monthly_Charges_Churn_Summary.csv
+F13,Numerical correlation,Tenure and TotalCharges had Pearson r = 0.8262.,Pearson_Correlation_Matrix.csv
+F14,Statistical significance,18 of 20 primary categorical tests were significant.,Chi_Square_Test_Results.csv
+F15,Total services,TotalServices showed a significant categorical association but no significant Welch or Wilcoxon result.,Chi_Square_Test_Results.csv; Numerical_Statistical_Test_Results.csv

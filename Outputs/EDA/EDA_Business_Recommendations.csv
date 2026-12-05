@@ -1,0 +1,9 @@
+Recommendation_ID,Focus_Area,Evidence,Proposed_Action,Evaluation_Measure
+R01,Early customer retention,F03; F10,Evaluate targeted onboarding and proactive customer support during the first year.,Early customer churn and retention
+R02,Contract arrangements,F02; F10; F11,Evaluate voluntary longer-term contract incentives and loyalty benefits.,Contract uptake and subsequent churn
+R03,Technical support,F06,Investigate technical support accessibility and service quality.,Support satisfaction and subsequent churn
+R04,Online security,F05,Evaluate affordable security packages and customer education.,Security uptake and subsequent retention
+R05,Payment convenience,F07; F08; F11,Investigate payment friction and evaluate voluntary automatic payment incentives.,Payment failures and subsequent churn
+R06,Fiber optic services,F04; F12,"Investigate fiber optic pricing, reliability and customer satisfaction.",Service satisfaction and churn
+R07,Pricing and service packages,F09; F12; F15,Evaluate service value and suitable bundles for different customer segments.,Customer satisfaction and retention
+R08,Model interpretation,F13; F14,Communicate predictor relationships and statistical limitations to modelling members.,Model diagnostics and coefficient stability

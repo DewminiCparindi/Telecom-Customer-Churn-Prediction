@@ -1,0 +1,13 @@
+Limitation_ID,Limitation,Description,Recommended_Response
+L01,Observational data,Observed associations do not establish causal relationships.,Validate proposed interventions prospectively.
+L02,Dataset generalizability,Findings from the IBM Telco dataset may not generalize to every telecom company.,Use independent external customer datasets.
+L03,Potential confounding,Customer characteristics may be jointly related to churn and influence comparisons.,Consider adjusted analyses and prospective studies.
+L04,Class imbalance,The target classes are unequal in size; accuracy alone is insufficient.,Report appropriate classification metrics.
+L05,Correlated predictors,Tenure and TotalCharges are strongly correlated and may complicate regression coefficient interpretation.,Communicate potential multicollinearity.
+L06,Overlapping customer segments,Customers may belong to multiple high-churn segments.,Avoid adding overlapping segment counts.
+L07,Engineered feature dependence,Engineered features are derived from existing predictors and are not independent sources of information.,Document the original feature definitions.
+L08,Statistical versus practical importance,Statistically significant results may have negligible effect sizes.,Report effect sizes alongside p-values.
+L09,Non-normal numerical distributions,Normality and equal variance were rejected. Numerical tests must be interpreted with distributional differences in mind.,Use complementary tests and visualizations.
+L10,Multiple statistical comparisons,"BH adjustment reduces false discovery concerns under applicable assumptions, but related exploratory tests require caution.",Report adjusted p-values and exploratory scope.
+L11,Historical customer snapshot,Recorded tenure and churn status do not establish prospective monthly churn hazards.,Use longitudinal data for time-to-event analysis.
+L12,Full-dataset exploratory analysis,Full-dataset EDA is descriptive and must not be used to retune models or modify held-out test evaluations.,Preserve the existing model evaluation procedure.

@@ -1,0 +1,20 @@
+Feature,Feature_Label,Category,Total_Customers,Churned_Customers,Retained_Customers,Churn_Rate,Retention_Rate
+TenureGroup,Tenure Group,0-12 Months,2186,1037,1149,47.44,52.56
+TenureGroup,Tenure Group,13-24 Months,1024,294,730,28.71,71.29
+TenureGroup,Tenure Group,25-48 Months,1594,325,1269,20.39,79.61
+TenureGroup,Tenure Group,49+ Months,2239,213,2026,9.51,90.49
+TotalServices,Total Services,3,846,380,466,44.92,55.08
+TotalServices,Total Services,4,965,352,613,36.48,63.52
+TotalServices,Total Services,5,922,289,633,31.34,68.66
+TotalServices,Total Services,2,859,266,593,30.97,69.03
+TotalServices,Total Services,6,908,232,676,25.55,74.45
+TotalServices,Total Services,7,676,152,524,22.49,77.51
+TotalServices,Total Services,8,395,49,346,12.41,87.59
+TotalServices,Total Services,1,1264,138,1126,10.92,89.08
+TotalServices,Total Services,9,208,11,197,5.29,94.71
+AutomaticPayment,Automatic Payment,No,3977,1379,2598,34.67,65.33
+AutomaticPayment,Automatic Payment,Yes,3066,490,2576,15.98,84.02
+FamilyStatus,Family Status,No Partner or Dependents,3280,1123,2157,34.24,65.76
+FamilyStatus,Family Status,Partner Only,1653,420,1233,25.41,74.59
+FamilyStatus,Family Status,Dependents Only,361,77,284,21.33,78.67
+FamilyStatus,Family Status,Partner and Dependents,1749,249,1500,14.24,85.76

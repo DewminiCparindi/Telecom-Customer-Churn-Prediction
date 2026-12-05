@@ -1,0 +1,4 @@
+Category,Total_Customers,Churned_Customers,Retained_Customers,Churn_Rate,Retention_Rate
+Yes,2971,850,2121,28.61,71.39
+No,3390,849,2541,25.04,74.96
+No phone service,682,170,512,24.93,75.07

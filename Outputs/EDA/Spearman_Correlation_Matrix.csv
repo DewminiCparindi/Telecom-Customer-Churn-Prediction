@@ -1,0 +1,5 @@
+Variable,tenure,MonthlyCharges,TotalCharges,Churn_Binary
+tenure,1,0.2764,0.8897,-0.3671
+MonthlyCharges,0.2764,1,0.638,0.1847
+TotalCharges,0.8897,0.638,1,-0.23
+Churn_Binary,-0.3671,0.1847,-0.23,1

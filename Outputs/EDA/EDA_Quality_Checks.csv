@@ -1,0 +1,15 @@
+Quality_Check,Passed,Status
+Expected analytical file count,TRUE,Passed
+Expected CSV file count,TRUE,Passed
+Expected PNG file count,TRUE,Passed
+Expected filenames match,TRUE,Passed
+No duplicate filenames,TRUE,Passed
+All analytical files readable,TRUE,Passed
+All analytical files non-empty,TRUE,Passed
+All CSV tables readable and non-empty,TRUE,Passed
+No CSV parsing problems,TRUE,Passed
+All PNG dimensions acceptable,TRUE,Passed
+All PNG resolution metadata near 300 DPI,TRUE,Passed
+No files at or above 50 MiB,TRUE,Passed
+Evidence file references valid,TRUE,Passed
+Recommendation references valid,TRUE,Passed

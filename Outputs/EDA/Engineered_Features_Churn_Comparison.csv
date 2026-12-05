@@ -1,0 +1,5 @@
+Feature,Feature_Label,Number_of_Categories,Highest_Churn_Category,Highest_Churn_Rate,Lowest_Churn_Category,Lowest_Churn_Rate,Churn_Rate_Difference
+TotalServices,Total Services,9,3,44.92,9,5.29,39.63
+TenureGroup,Tenure Group,4,0-12 Months,47.44,49+ Months,9.51,37.93
+FamilyStatus,Family Status,4,No Partner or Dependents,34.24,Partner and Dependents,14.24,20
+AutomaticPayment,Automatic Payment,2,No,34.67,Yes,15.98,18.69

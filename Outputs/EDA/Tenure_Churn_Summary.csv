@@ -1,0 +1,3 @@
+Churn,Total_Customers,Mean_Tenure,Median_Tenure,SD_Tenure,Minimum_Tenure,Q1_Tenure,Q3_Tenure,Maximum_Tenure,IQR_Tenure
+No,5174,37.57,38,24.11,0,15,61,72,46
+Yes,1869,17.98,10,19.53,1,2,29,72,27

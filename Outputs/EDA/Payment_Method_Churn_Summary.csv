@@ -1,0 +1,5 @@
+Category,Total_Customers,Churned_Customers,Retained_Customers,Churn_Rate,Retention_Rate,Share_of_All_Churn
+Electronic check,2365,1071,1294,45.29,54.71,57.3
+Mailed check,1612,308,1304,19.11,80.89,16.48
+Bank transfer (automatic),1544,258,1286,16.71,83.29,13.8
+Credit card (automatic),1522,232,1290,15.24,84.76,12.41

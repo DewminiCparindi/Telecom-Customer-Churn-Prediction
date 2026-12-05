@@ -1,0 +1,4 @@
+Category,Total_Customers,Churned_Customers,Retained_Customers,Churn_Rate,Retention_Rate,Share_of_All_Churn
+Month-to-month,3875,1655,2220,42.71,57.29,88.55
+One year,1473,166,1307,11.27,88.73,8.88
+Two year,1695,48,1647,2.83,97.17,2.57

@@ -1,0 +1,7 @@
+Category,Total_Customers,Churned_Customers,Retained_Customers,Churn_Rate,Retention_Rate
+Under 20,613,55,558,8.97,91.03
+20 to <40,1224,158,1066,12.91,87.09
+40 to <60,1070,276,794,25.79,74.21
+60 to <80,1459,470,989,32.21,67.79
+80 to <100,1769,653,1116,36.91,63.09
+100 and above,908,257,651,28.3,71.7
