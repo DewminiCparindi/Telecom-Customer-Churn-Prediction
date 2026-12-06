@@ -1,0 +1,4 @@
+"Model","PR_AUC"
+"Logistic Regression",0.666645633592125
+"Decision Tree",0.568042449687532
+"Random Forest",0.623528724365332
