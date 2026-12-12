@@ -1,6 +1,8 @@
 data <- read.csv("Dataset/WA_Fn-UseC_-Telco-Customer-Churn.csv")
 
-View(data)
+if (interactive()) {
+  View(data)
+}
 head(data)
 dim(data)
 names(data)

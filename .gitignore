@@ -1,0 +1,20 @@
+# R session files
+.RData
+.RDataTmp
+.Rhistory
+.Ruserdata
+
+# RStudio temporary files
+.Rproj.user/
+
+# Automatically generated plots
+Rplots.pdf
+
+# Temporary editor files
+*.Rnotepad
+*.tmp
+*.bak
+
+# Operating system files
+.DS_Store
+Thumbs.db
