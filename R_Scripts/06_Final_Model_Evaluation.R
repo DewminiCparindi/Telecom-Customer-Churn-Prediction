@@ -184,7 +184,68 @@ write.csv(
 )
 
 cat("\nModel comparison results saved successfully.\n")
+# Create model performance comparison graph
 
+performance_data <- stack(
+  model_comparison[, c(
+    "Accuracy",
+    "Precision",
+    "Recall",
+    "Specificity",
+    "F1_Score",
+    "Balanced_Accuracy"
+  )]
+)
+
+names(performance_data) <- c("Score", "Metric")
+
+performance_data$Model <- rep(
+  model_comparison$Model,
+  times = 6
+)
+
+performance_plot <- ggplot(
+  performance_data,
+  aes(x = Metric, y = Score, fill = Model)
+) +
+  geom_col(
+    position = position_dodge(width = 0.9),
+    width = 0.8
+  ) +
+  scale_y_continuous(
+    limits = c(0, 1),
+    labels = scales::percent_format(accuracy = 1)
+  ) +
+  scale_fill_manual(
+    values = c(
+      "Logistic Regression" = "#2563EB",
+      "Decision Tree" = "#F59E0B",
+      "Random Forest" = "#16A34A"
+    )
+  ) +
+  labs(
+    title = "Classification Model Performance Comparison",
+    subtitle = "Evaluation using the held-out testing dataset",
+    x = "Evaluation Metric",
+    y = "Performance",
+    fill = "Model"
+  ) +
+  theme_minimal() +
+  theme(
+    axis.text.x = element_text(angle = 30, hjust = 1),
+    legend.position = "bottom",
+    plot.title = element_text(face = "bold")
+  )
+
+ggsave(
+  "Outputs/Evaluation/Model_Performance_Comparison.png",
+  plot = performance_plot,
+  width = 12,
+  height = 7,
+  dpi = 300
+)
+
+cat("\nModel performance comparison graph saved successfully.\n")
 #calculate ROC for each model
 logistic_roc <- roc(
   actual_churn,
@@ -250,8 +311,8 @@ plot(
 )
 
 abline(
-  a = 0,
-  b = 1,
+  a = 1,
+  b = -1,
   lty = 2,
   col = "gray"
 )
@@ -286,8 +347,7 @@ plot(tree_roc, col = "red", lwd = 2, add = TRUE)
 
 plot(random_forest_roc, col = "green", lwd = 2, add = TRUE)
 
-abline(a = 0, b = 1, lty = 2, col = "gray")
-
+abline(a = 1, b = -1, lty = 2, col = "gray")
 legend(
   "bottomright",
   legend = c(
@@ -614,7 +674,26 @@ default_logistic <- model_comparison[
 ]
 
 #optimized logistic regression results
+# Load Member 4's optimized Logistic Regression results
+threshold_results <- read.csv(
+  "Outputs/Logistic_Regression_Optimized_Results.csv"
+)
+
+# Validate the optimized threshold results
+stopifnot(
+  nrow(threshold_results) == 1,
+  all(c(
+    "Threshold", "Accuracy", "Precision",
+    "Recall", "F1_Score", "Specificity",
+    "Balanced_Accuracy", "AUC"
+  ) %in% names(threshold_results)),
+  isTRUE(all.equal(threshold_results$Threshold[1], 0.35)),
+  !anyNA(threshold_results)
+)
+
 optimized_logistic_results <- threshold_results
+
+cat("\nOptimized Logistic Regression results loaded successfully.\n")
 
 #creating comparison table
 threshold_comparison <- data.frame(
@@ -748,6 +827,7 @@ required_files <- c(
   "Outputs/Evaluation/Confusion_Matrix_Comparison.png",
   "Outputs/Evaluation/Logistic_Threshold_Comparison.csv",
   "Outputs/Evaluation/Precision_Recall_Comparison.png",
+  "Outputs/Evaluation/Precision_Recall_Metrics.csv",
   "Outputs/Evaluation/Clustering_Evaluation_Summary.csv",
   "Outputs/Evaluation/Customer_Segment_Retention_Priorities.png",
   "Outputs/Evaluation/Final_Model_Selection.csv"
@@ -799,6 +879,8 @@ quality_checks <- data.frame(
     all(file.exists(required_files))
   )
 )
+# Treat missing validation results as failures
+quality_checks$Passed[is.na(quality_checks$Passed)] <- FALSE
 
 #PASS or FAIL status
 quality_checks$Status <- ifelse(
@@ -849,3 +931,30 @@ cat(
   all(file.exists(required_files)),
   "\n"
 )
+
+# Final validation of all evaluation outputs
+
+all_required_files <- c(
+  required_files,
+  "Outputs/Evaluation/Evaluation_Quality_Checks.csv"
+)
+
+stopifnot(length(all_required_files) == 11)
+
+if (!isTRUE(all(quality_checks$Passed))) {
+  stop("Evaluation failed: One or more quality checks failed.")
+}
+
+if (!all(file.exists(all_required_files))) {
+  stop("Evaluation failed: Required output files are missing.")
+}
+
+if (!isTRUE(all(file.info(all_required_files)$size > 0))) {
+  stop("Evaluation failed: One or more output files are empty.")
+}
+
+cat("\n========================================\n")
+cat("ALL FINAL EVALUATION QUALITY CHECKS PASSED\n")
+cat("All 11 required evaluation files verified.\n")
+cat("FINAL MODEL EVALUATION COMPLETED SUCCESSFULLY\n")
+cat("========================================\n")

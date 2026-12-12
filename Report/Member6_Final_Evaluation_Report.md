@@ -33,7 +33,7 @@ Among these customers:
 
 For the evaluation, **Churn = Yes** was treated as the positive class.
 
-The predictions and trained models developed by the previous team members were used for this stage. The existing testing dataset was also reused, so no new training or testing split was created. The trained models were not modified.
+The prediction results exported by the previous team members were used for this evaluation. The existing testing dataset was reused to verify the actual churn values and evaluate model performance. No new data splitting, model training or model modification was performed.
 
 The evaluation focused on three classification models:
 
@@ -59,7 +59,7 @@ According to the results, Logistic Regression performed best in terms of accurac
 
 Random Forest achieved the highest precision and specificity. This means it was better at correctly identifying predicted churners and customers who would stay, based on these particular measures.
 
-Decision Tree had the lowest results for most of the evaluation measures.
+Decision Tree recorded the lowest accuracy, precision, ROC-AUC and PR-AUC, while Random Forest recorded the lowest recall, F1-score and balanced accuracy.
 
 Overall, Logistic Regression provided the best balance of performance among the three models. However, accuracy alone is not enough to judge a churn prediction model because the dataset contains more customers who did not churn than customers who did.
 
